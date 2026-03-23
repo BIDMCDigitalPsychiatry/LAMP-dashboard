@@ -165,6 +165,7 @@ export default function AddActivity({
     "lamp.fragmented_letters": `${t("Fragmented Letters")}`,
     "lamp.digit_span": `${t("Digit Span")}`,
     "lamp.zoom_meeting": `${t("Virtual Meeting")}`,
+    "lamp.video_recording": `${t("Video Recording")}`,
   }
 
   const getActivitySpec = async (id) => {

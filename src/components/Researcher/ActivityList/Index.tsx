@@ -83,6 +83,7 @@ export const availableActivitySpecs = [
   "lamp.delay_discounting",
   "lamp.tower_of_london",
   "lamp.simple_rt",
+  "lamp.video_recording",
 ]
 export const games = [
   "lamp.jewels_a",
@@ -119,6 +120,7 @@ export const games = [
   "lamp.simple_rt",
   // Legacy alias for early lamp.n_back registrations (not offered for creation).
   "lamp.n_back",
+  "lamp.video_recording",
 ]
 export default function ActivityList({
   researcherId,

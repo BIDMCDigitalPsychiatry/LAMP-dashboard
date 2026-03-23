@@ -438,7 +438,8 @@ export default function Prevent({
             activity.spec !== "lamp.tips" &&
             activity.spec !== "lamp.module" &&
             activity.spec !== "lamp.zoom_meeting" &&
-            activity.spec !== "lamp.fragmented_letters"
+            activity.spec !== "lamp.fragmented_letters" &&
+            activity.spec !== "lamp.video_recording"
         )
         setActivities(activities)
         setSelectedActivities(activities.map((activity) => activity.name))

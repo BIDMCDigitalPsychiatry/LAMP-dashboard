@@ -75,6 +75,7 @@ const demoActivities = {
   "lamp.simple_rt": "simplert",
   // Legacy alias: an early N-Back registration used lamp.n_back; keep those loading.
   "lamp.n_back": "nback",
+  "lamp.video_recording": "video_recording",
 }
 
 export default function EmbeddedActivity({

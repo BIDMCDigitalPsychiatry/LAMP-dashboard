@@ -601,6 +601,69 @@ export const SchemaList = () => {
         },
       },
     },
+    "lamp.video_recording": {
+      type: "object",
+      properties: {
+        settings: {
+          title: i18n.t("Activity Settings"),
+          type: "object",
+          properties: {
+            maxDuration: {
+              title: i18n.t("Maximum duration"),
+              description: i18n.t("Maximum recording duration in seconds."),
+              type: "number",
+              default: 60,
+              minimum: 0,
+              maximum: 300,
+              "ui:grid": {
+                xs: 6,
+              },
+            },
+            resolution: {
+              title: i18n.t("Resolution"),
+              type: "string",
+              enum: ["480p", "720p", "1080p"],
+              enumNames: [i18n.t("480p"), i18n.t("720p"), i18n.t("1080p")],
+              default: "720p",
+              "ui:grid": {
+                xs: 6,
+              },
+            },
+            maxBitrate: {
+              title: i18n.t("Bitrate"),
+              description: i18n.t("Maximum bitrate for the recording."),
+              type: "string",
+              enum: ["1Mbps", "2Mbps", "4Mbps", "8Mbps"],
+              enumNames: [i18n.t("1Mbps"), i18n.t("2Mbps"), i18n.t("4Mbps"), i18n.t("8Mbps")],
+              default: "2Mbps",
+              "ui:grid": {
+                xs: 6,
+              },
+            },
+            frameRate: {
+              title: i18n.t("Frame rate"),
+              description: i18n.t("Frames per second for the recording."),
+              type: "number",
+              default: 30,
+              minimum: 1,
+              maximum: 60,
+              "ui:grid": {
+                xs: 6,
+              },
+            },
+            metadataCapture: {
+              title: i18n.t("Capture metadata with the recording."),
+              type: "boolean",
+              default: false,
+              "ui:widget": "checkbox",
+              "ui:grid": {
+                xs: 12,
+              },
+            },
+          },
+        },
+      },
+    },
     "lamp.spatial_span": {
       type: "object",
       properties: {
@@ -2248,13 +2311,7 @@ export const SchemaList = () => {
               items: {
                 type: "number",
                 enum: [1, 7, 30, 90, 365],
-                enumNames: [
-                  i18n.t("1 day"),
-                  i18n.t("1 week"),
-                  i18n.t("1 month"),
-                  i18n.t("3 months"),
-                  i18n.t("1 year"),
-                ],
+                enumNames: [i18n.t("1 day"), i18n.t("1 week"), i18n.t("1 month"), i18n.t("3 months"), i18n.t("1 year")],
               },
               uniqueItems: true,
               default: [1, 7, 30, 90, 365],
@@ -2287,11 +2344,7 @@ export const SchemaList = () => {
               description: i18n.t("Controls the range of minimum-move problems presented"),
               type: "string",
               enum: ["easy", "medium", "hard"],
-              enumNames: [
-                i18n.t("Easy (1–3 moves)"),
-                i18n.t("Medium (2–5 moves)"),
-                i18n.t("Hard (4–7 moves)"),
-              ],
+              enumNames: [i18n.t("Easy (1–3 moves)"), i18n.t("Medium (2–5 moves)"), i18n.t("Hard (4–7 moves)")],
               default: "medium",
               "ui:grid": { xs: 4 },
             },
