@@ -37,6 +37,15 @@ import { isMobile } from "react-device-detect"
 import { useSnackbar } from "notistack"
 import { FAVORITES_ENABLED } from "../featureFlags"
 
+/** mindLAMP native apps inject these bridges (see index.tsx); mobile Safari/Chrome do not. */
+function isMindLampNativeWebView(): boolean {
+  if (typeof window === "undefined") return false
+  const w = window as any
+  return (
+    typeof w?.webkit?.messageHandlers?.login?.postMessage === "function" || typeof w?.login?.postMessage === "function"
+  )
+}
+
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
     root: {
@@ -231,6 +240,31 @@ export default function ActivityPopup({
   const [open, setOpen] = useState(false)
   const [favoriteIds, setFavoriteIds] = useState<string[]>([])
   const [showPopup, setShowPopUp] = useState(false)
+
+  const beginButtonClassName = classnames(
+    classes.btngreen,
+    classes.linkButton,
+    type === "Manage"
+      ? classes.btnManage
+      : type === "Assess"
+      ? classes.btnAsses
+      : type === "Learn"
+      ? classes.btnLearn
+      : classes.btnPrevent
+  )
+
+  const postBeginVideoDiaryToNative = (e: React.MouseEvent) => {
+    const payload = {
+      settings: activity?.settings,
+      activityId: activity?.id,
+      participantId: participant?.id ?? participant,
+    }
+    ;(window as any)?.webkit?.messageHandlers?.beginVideoDiary?.postMessage?.(payload)
+    ;(window as any)?.beginVideoDiary?.postMessage?.(JSON.stringify(payload))
+    onClose?.(e, "backdropClick")
+  }
+
+  const isVideoRecordingOnMobile = isMobile && activity?.spec === "lamp.video_recording" && isMindLampNativeWebView()
 
   const { enqueueSnackbar } = useSnackbar()
 
@@ -436,51 +470,56 @@ export default function ActivityPopup({
         </DialogContent>
         <DialogActions>
           <Box textAlign="center" width={1} mt={1} mb={3}>
-            <Link
-              href={
-                moduleActivity || activity?.spec === "lamp.zoom_meeting"
-                  ? "javascript:void(0)"
-                  : `/#/participant/${participant?.id ?? participant}/activity/${activity?.id}?mode=dashboard`
-              }
-              onClick={(evt) => {
-                const isEmptyGroupActivity =
-                  Array.isArray(activity?.settings?.activities) && activity?.settings?.activities?.length === 0
-                if (isEmptyGroupActivity) {
-                  evt.preventDefault()
-                  setShowPopUp(true)
-                  return
+            {isVideoRecordingOnMobile ? (
+              <Link
+                component="button"
+                type="button"
+                underline="none"
+                className={beginButtonClassName}
+                onClick={(e) => {
+                  e.preventDefault()
+                  postBeginVideoDiaryToNative(e)
+                }}
+              >
+                {`${t("Begin")}`}
+              </Link>
+            ) : (
+              <Link
+                href={
+                  moduleActivity || activity?.spec === "lamp.zoom_meeting"
+                    ? "javascript:void(0)"
+                    : `/#/participant/${participant?.id ?? participant}/activity/${activity?.id}?mode=dashboard`
                 }
-                updateLocalStorage()
-                if (activity?.spec == "lamp.zoom_meeting") {
-                  openMeetingLink(activity, evt)
-                  setShowPopUp(false)
-                } else {
-                  setTimeout(() => {
-                    setOpen(true)
+                onClick={(evt) => {
+                  const isEmptyGroupActivity =
+                    Array.isArray(activity?.settings?.activities) && activity?.settings?.activities?.length === 0
+                  if (isEmptyGroupActivity) {
+                    evt.preventDefault()
+                    setShowPopUp(true)
+                    return
+                  }
+                  updateLocalStorage()
+                  if (activity?.spec == "lamp.zoom_meeting") {
+                    openMeetingLink(activity, evt)
                     setShowPopUp(false)
-                    onClose(evt, "escapeKeyDown")
-                  }, 100)
-                }
-              }}
-              underline="none"
-              className={classnames(
-                classes.btngreen,
-                classes.linkButton,
-                type === "Manage"
-                  ? classes.btnManage
-                  : type === "Assess"
-                  ? classes.btnAsses
-                  : type === "Learn"
-                  ? classes.btnLearn
-                  : classes.btnPrevent
-              )}
-            >
-              {activity?.spec === "lamp.survey"
-                ? `${t("Start survey")}`
-                : activity?.spec === "lamp.zoom_meeting"
-                ? `${t("Launch meeting")}`
-                : `${t("Begin")}`}
-            </Link>
+                  } else {
+                    setTimeout(() => {
+                      setOpen(true)
+                      setShowPopUp(false)
+                      onClose(evt, "escapeKeyDown")
+                    }, 100)
+                  }
+                }}
+                underline="none"
+                className={beginButtonClassName}
+              >
+                {activity?.spec === "lamp.survey"
+                  ? `${t("Start survey")}`
+                  : activity?.spec === "lamp.zoom_meeting"
+                  ? `${t("Launch meeting")}`
+                  : `${t("Begin")}`}
+              </Link>
+            )}
           </Box>
         </DialogActions>
       </Dialog>
