@@ -431,8 +431,7 @@ export default function ActivityListForModule({ ...props }) {
   const [favoriteIds, setFavoriteIds] = useState<string[]>([])
 
   useEffect(() => {
-    if (!FAVORITES_ENABLED) return
-    // Fetch favorite activities for the participant
+    if (!FAVORITES_ENABLED) return // Fetch favorite activities for the participant
     ;(async () => {
       const tag: string[] =
         [await LAMP.Type.getAttachment(participant, "lamp.dashboard.favorite_activities")].map((y: any) =>

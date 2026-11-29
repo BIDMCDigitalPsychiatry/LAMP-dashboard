@@ -2248,13 +2248,7 @@ export const SchemaList = () => {
               items: {
                 type: "number",
                 enum: [1, 7, 30, 90, 365],
-                enumNames: [
-                  i18n.t("1 day"),
-                  i18n.t("1 week"),
-                  i18n.t("1 month"),
-                  i18n.t("3 months"),
-                  i18n.t("1 year"),
-                ],
+                enumNames: [i18n.t("1 day"), i18n.t("1 week"), i18n.t("1 month"), i18n.t("3 months"), i18n.t("1 year")],
               },
               uniqueItems: true,
               default: [1, 7, 30, 90, 365],
@@ -2287,11 +2281,7 @@ export const SchemaList = () => {
               description: i18n.t("Controls the range of minimum-move problems presented"),
               type: "string",
               enum: ["easy", "medium", "hard"],
-              enumNames: [
-                i18n.t("Easy (1–3 moves)"),
-                i18n.t("Medium (2–5 moves)"),
-                i18n.t("Hard (4–7 moves)"),
-              ],
+              enumNames: [i18n.t("Easy (1–3 moves)"), i18n.t("Medium (2–5 moves)"), i18n.t("Hard (4–7 moves)")],
               default: "medium",
               "ui:grid": { xs: 4 },
             },

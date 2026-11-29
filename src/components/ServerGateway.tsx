@@ -1,5 +1,15 @@
 import React, { useEffect, useState } from "react"
-import { Box, Card, CardActionArea, CardContent, Typography, TextField, makeStyles, createStyles, Theme } from "@material-ui/core"
+import {
+  Box,
+  Card,
+  CardActionArea,
+  CardContent,
+  Typography,
+  TextField,
+  makeStyles,
+  createStyles,
+  Theme,
+} from "@material-ui/core"
 import { useTranslation } from "react-i18next"
 import LoginFrame, { useLoginStyles } from "./LoginFrame"
 import MindLAMPLogo from "../icons/Logo.svg"
