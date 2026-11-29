@@ -12,6 +12,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check-formatting:
+    name: "Check formatting"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Check source formatting
+        run: |
+          prettier_version=$(node -p 'require("./package.json").devDependencies.prettier')
+          npm exec --yes --package="prettier@$prettier_version" -- npm run format:check
+
   build-docker:
     name: "Build"
     if: github.event.pull_request.user.login != 'dependabot[bot]'
