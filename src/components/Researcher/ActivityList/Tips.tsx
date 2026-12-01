@@ -194,7 +194,7 @@ export default function Tips({
   }
 
   const handleStreakChange = (val) => {
-    setData({ ...data, streak: val })
+    setData((d) => ({ ...data, streak: val }))
     validate()
   }
 
@@ -236,13 +236,13 @@ export default function Tips({
               }
             }
             setTipsDataArray(existsData.settings)
-            setData({ ...data, settings: existsData.settings })
+            setData((d) => ({ ...data, settings: existsData.settings }))
           }
         }
       } else {
         if (!value) {
           setTipsDataArray(defaultSettingsArray)
-          setData({ ...data, settings: defaultSettingsArray })
+          setData((d) => ({ ...data, settings: defaultSettingsArray }))
         }
       }
       setNewSchemaList(SchemaList())

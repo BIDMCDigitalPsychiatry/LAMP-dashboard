@@ -345,7 +345,9 @@ export default function EmbeddedActivity({
         activeTab: lastActiveTab,
       })
       let activitySpec = await LAMP.ActivitySpec.view(currentActivity.spec)
-      if (activitySpec?.executable?.startsWith("data:")) {
+      if (currentActivity.spec === "lamp.tips") {
+        response = atob(await (await fetch("http://localhost:8090/tips.html.b64")).text())
+      } else if (activitySpec?.executable?.startsWith("data:")) {
         response = atob(activitySpec.executable.split(",")[1])
       } else if (activitySpec?.executable?.startsWith("https:")) {
         response = atob(await (await fetch(activitySpec.executable)).text())
@@ -362,8 +364,9 @@ export default function EmbeddedActivity({
   }
   const loadFallBack = async () => {
     if (!!demoActivities[currentActivity.spec]) {
-      let activityURL = "https://raw.githubusercontent.com/BIDMCDigitalPsychiatry/LAMP-activities/"
-      activityURL += process.env.REACT_APP_GIT_SHA === "dev" ? "dist/out" : "latest/out"
+      //let activityURL = "https://raw.githubusercontent.com/BIDMCDigitalPsychiatry/LAMP-activities/"
+      let activityURL = "http://localhost:8090"
+      //activityURL += process.env.REACT_APP_GIT_SHA === "dev" ? "dist/out" : "latest/out"
       return atob(await (await fetch(`${activityURL}/${demoActivities[currentActivity.spec]}.html.b64`)).text())
     } else {
       return "about:blank"

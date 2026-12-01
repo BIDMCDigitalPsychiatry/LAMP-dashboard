@@ -226,7 +226,7 @@ export default function NotificationPage({ participant, activityId, mode, tab, .
     setLoading(true)
     setVisualPopup(null)
     setStreakActivity(tag?.streak ?? null)
-    if (!!tag?.streak?.streak || typeof tag?.streak === "undefined") {
+    if (!!tag?.streak?.streak || typeof tag?.streak === null) {
       getEvents(participant, activity.id).then((streak) => {
         setStreak(streak)
       })
