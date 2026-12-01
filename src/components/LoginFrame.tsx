@@ -11,8 +11,7 @@ import {
   Slide,
   Theme,
 } from "@material-ui/core"
-import LAMP from "lamp-core"
-import React, { useEffect, useState } from "react"
+import React, { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { ResponsiveMargin } from "./Utils"
 import { dashboardVersion, isInMobileApp } from "./helper"

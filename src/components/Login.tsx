@@ -1,17 +1,6 @@
 // Core Imports
 import React, { useState, useEffect } from "react"
-import {
-  Fab,
-  Box,
-  TextField,
-  MenuItem,
-  Icon,
-  IconButton,
-  InputAdornment,
-  Grid,
-  Typography,
-  Button,
-} from "@material-ui/core"
+import { Fab, Box, TextField, MenuItem, Icon, IconButton, InputAdornment, Grid, Typography } from "@material-ui/core"
 import { useSnackbar } from "notistack"
 import LAMP from "lamp-core"
 import locale_lang from "../locale_map.json"
