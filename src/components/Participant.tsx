@@ -31,7 +31,6 @@ import LAMP, {
   Participant as ParticipantObj,
   Activity as ActivityObj,
   ActivityEvent as ActivityEventObj,
-  SensorEvent as SensorEventObj,
 } from "lamp-core"
 import { useAuthContext } from "./AuthProvider"
 

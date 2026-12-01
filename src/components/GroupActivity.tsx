@@ -1,17 +1,6 @@
 // Core Imports
 import React, { useEffect, useState } from "react"
-import {
-  makeStyles,
-  Box,
-  Backdrop,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  Button,
-  DialogContentText,
-  DialogTitle,
-} from "@material-ui/core"
+import { makeStyles, Box, Backdrop, CircularProgress } from "@material-ui/core"
 import LAMP from "lamp-core"
 import EmbeddedActivity from "./EmbeddedActivity"
 import { useTranslation } from "react-i18next"

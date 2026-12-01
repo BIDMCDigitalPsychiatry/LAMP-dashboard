@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react"
-import { Box, Icon, IconButton, Grid, makeStyles, Theme, createStyles } from "@material-ui/core"
+import { Box, Icon, IconButton, makeStyles, Theme, createStyles } from "@material-ui/core"
 import EditUserField from "./EditUserField"
-import LAMP from "lamp-core"
 import { Service } from "../../DBService/DBService"
 
 const useStyles = makeStyles((theme: Theme) =>
