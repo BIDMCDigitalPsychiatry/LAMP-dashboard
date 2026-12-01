@@ -2248,13 +2248,7 @@ export const SchemaList = () => {
               items: {
                 type: "number",
                 enum: [1, 7, 30, 90, 365],
-                enumNames: [
-                  i18n.t("1 day"),
-                  i18n.t("1 week"),
-                  i18n.t("1 month"),
-                  i18n.t("3 months"),
-                  i18n.t("1 year"),
-                ],
+                enumNames: [i18n.t("1 day"), i18n.t("1 week"), i18n.t("1 month"), i18n.t("3 months"), i18n.t("1 year")],
               },
               uniqueItems: true,
               default: [1, 7, 30, 90, 365],
@@ -2287,11 +2281,7 @@ export const SchemaList = () => {
               description: i18n.t("Controls the range of minimum-move problems presented"),
               type: "string",
               enum: ["easy", "medium", "hard"],
-              enumNames: [
-                i18n.t("Easy (1–3 moves)"),
-                i18n.t("Medium (2–5 moves)"),
-                i18n.t("Hard (4–7 moves)"),
-              ],
+              enumNames: [i18n.t("Easy (1–3 moves)"), i18n.t("Medium (2–5 moves)"), i18n.t("Hard (4–7 moves)")],
               default: "medium",
               "ui:grid": { xs: 4 },
             },
@@ -2394,14 +2384,18 @@ export function spliceActivity({ raw, tag }) {
             question.options === null
               ? null
               : question.type !== "matrix" && question.type !== "time"
-              ? question.options?.map((z, idx2) => ({
-                  value: z,
-                  feedback_text: tag?.questions?.[idx]?.options?.[idx2]?.feedback_text ?? "",
-                  pros: tag?.questions?.[idx]?.options?.[idx2]?.pros ?? "",
-                  cons: tag?.questions?.[idx]?.options?.[idx2]?.cons ?? "",
-                  description: tag?.questions?.[idx]?.options?.[idx2]?.description,
-                  contigencySettings: tag?.questions?.[idx]?.options?.[idx2]?.contigencySettings,
-                }))
+              ? question.options?.map((z, idx2) => {
+                  const opt = tag?.questions?.[idx]?.options?.[idx2]
+                  return {
+                    value: z,
+                    feedback_text: opt?.feedback_text ?? "",
+                    pros: opt?.pros ?? "",
+                    cons: opt?.cons ?? "",
+                    // Attachments written before 2026.08.05 store each option as a plain string
+                    description: typeof opt === "string" ? opt : opt?.description,
+                    contigencySettings: opt?.contigencySettings,
+                  }
+                })
               : question.options,
 
           warnings: question.warnings,
@@ -2518,6 +2512,7 @@ export async function saveTipActivity(x) {
   if (!x.id && x.name) {
     result = (await LAMP.Activity.create(x.studyID, raw)) as any
     await LAMP.Type.setAttachment(result.data, "me", "lamp.dashboard.activity_details", {
+      description: x.description,
       photo: x.icon,
       streak: x.streak,
       showFeed: x.showFeed,
@@ -2527,6 +2522,7 @@ export async function saveTipActivity(x) {
       settings: x.settings,
     })) as any
     await LAMP.Type.setAttachment(x.id, "me", "lamp.dashboard.activity_details", {
+      description: x.description,
       photo: x.icon,
       streak: x.streak,
       showFeed: x.showFeed,
