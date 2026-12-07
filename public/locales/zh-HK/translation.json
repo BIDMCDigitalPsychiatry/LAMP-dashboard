@@ -785,5 +785,17 @@
 "Version": "版本",
 "Server": "伺服器",
 "Screen": "頁面",
-"Error": "錯誤"
+"Error": "錯誤",
+"Secure your account": "保護您的帳戶",
+"Research staff accounts need a second check at sign-in. Choose how you'll sign in from now on.": "研究人員帳戶在登入時需要第二步驗證。請選擇日後的登入方式。",
+"Continue with {{provider}}": "使用 {{provider}} 繼續",
+"From now on you'll sign in with {{provider}}. Your mindLAMP password will stop working.": "日後您將使用 {{provider}} 登入。您的 mindLAMP 密碼將會失效。",
+"or": "或",
+"Keep my password, add an email code": "保留我的密碼，並加入電郵驗證碼",
+"Sign in with your mindLAMP password, then enter a 6-digit code we email you.": "使用您的 mindLAMP 密碼登入，然後輸入我們以電郵發送的 6 位數字驗證碼。",
+"Where should we send your codes?": "我們應將驗證碼發送到哪裡？",
+"Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.": "每次登入時，我們都會向此地址發送 6 位數字驗證碼。請使用只有您能存取的郵箱。",
+"Email address": "電郵地址",
+"Send code": "發送驗證碼",
+"Back to sign-in options": "返回登入選項"
 }

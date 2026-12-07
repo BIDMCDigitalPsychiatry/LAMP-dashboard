@@ -754,5 +754,18 @@
 	"Version": "Version",
 	"Server": "Server",
 	"Screen": "Screen",
-	"Error": "Error"
+	"Error": "Error",
+	"Secure your account": "Secure your account",
+	"Research staff accounts need a second check at sign-in. Choose how you'll sign in from now on.": "Research staff accounts need a second check at sign-in. Choose how you'll sign in from now on.",
+	"Continue with {{provider}}": "Continue with {{provider}}",
+	"From now on you'll sign in with {{provider}}. Your mindLAMP password will stop working.": "From now on you'll sign in with {{provider}}. Your mindLAMP password will stop working.",
+	"or": "or",
+	"Keep my password, add an email code": "Keep my password, add an email code",
+	"Sign in with your mindLAMP password, then enter a 6-digit code we email you.": "Sign in with your mindLAMP password, then enter a 6-digit code we email you.",
+	"Where should we send your codes?": "Where should we send your codes?",
+	"Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.": "Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.",
+	"Email address": "Email address",
+	"Send code": "Send code",
+	"Back to sign-in options": "Back to sign-in options",
+	"Back": "Back"
 }

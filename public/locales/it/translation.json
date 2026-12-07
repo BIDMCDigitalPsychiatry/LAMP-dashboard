@@ -81,5 +81,17 @@
 "Version": "Versione",
 "Server": "Server",
 "Screen": "Schermata",
-"Error": "Errore"
+"Error": "Errore",
+"Secure your account": "Proteggere l'account",
+"Research staff accounts need a second check at sign-in. Choose how you'll sign in from now on.": "Gli account del personale di ricerca richiedono una seconda verifica all'accesso. Scegliere come accedere d'ora in poi.",
+"Continue with {{provider}}": "Continua con {{provider}}",
+"From now on you'll sign in with {{provider}}. Your mindLAMP password will stop working.": "D'ora in poi l'accesso avverrà con {{provider}}. La password di mindLAMP smetterà di funzionare.",
+"or": "oppure",
+"Keep my password, add an email code": "Mantenere la password e aggiungere un codice via email",
+"Sign in with your mindLAMP password, then enter a 6-digit code we email you.": "Accedere con la password di mindLAMP, poi inserire il codice di 6 cifre inviato via email.",
+"Where should we send your codes?": "Dove inviare i codici?",
+"Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.": "A ogni accesso verrà inviato un codice di 6 cifre a questo indirizzo. Usare una casella di posta personale, non condivisa.",
+"Email address": "Indirizzo email",
+"Send code": "Invia codice",
+"Back to sign-in options": "Torna alle opzioni di accesso"
 }

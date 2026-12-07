@@ -1295,5 +1295,17 @@
 "Version": "संस्करण",
 "Server": "सर्वर",
 "Screen": "स्क्रीन",
-"Error": "त्रुटि"
+"Error": "त्रुटि",
+"Secure your account": "अपना खाता सुरक्षित करें",
+"Research staff accounts need a second check at sign-in. Choose how you'll sign in from now on.": "शोध स्टाफ़ खातों को साइन इन के समय दूसरी जाँच की ज़रूरत होती है। चुनें कि अब से आप कैसे साइन इन करेंगे।",
+"Continue with {{provider}}": "{{provider}} के साथ जारी रखें",
+"From now on you'll sign in with {{provider}}. Your mindLAMP password will stop working.": "अब से आप {{provider}} से साइन इन करेंगे। आपका mindLAMP पासवर्ड काम करना बंद कर देगा।",
+"or": "या",
+"Keep my password, add an email code": "मेरा पासवर्ड रखें, ईमेल कोड जोड़ें",
+"Sign in with your mindLAMP password, then enter a 6-digit code we email you.": "अपने mindLAMP पासवर्ड से साइन इन करें, फिर हमारे द्वारा ईमेल किया गया 6 अंकों का कोड दर्ज करें।",
+"Where should we send your codes?": "हम आपके कोड कहाँ भेजें?",
+"Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.": "हर बार साइन इन करने पर हम इस पते पर 6 अंकों का कोड ईमेल करेंगे। ऐसा इनबॉक्स इस्तेमाल करें जिसे सिर्फ़ आप खोल सकें।",
+"Email address": "ईमेल पता",
+"Send code": "कोड भेजें",
+"Back to sign-in options": "साइन-इन विकल्पों पर वापस जाएँ"
 }

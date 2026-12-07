@@ -1218,5 +1218,17 @@
 "Version": "Versión",
 "Server": "Servidor",
 "Screen": "Pantalla",
-"Error": "Error"
+"Error": "Error",
+"Secure your account": "Protege tu cuenta",
+"Research staff accounts need a second check at sign-in. Choose how you'll sign in from now on.": "Las cuentas del personal de investigación necesitan una segunda verificación al iniciar sesión. Elige cómo iniciarás sesión a partir de ahora.",
+"Continue with {{provider}}": "Continuar con {{provider}}",
+"From now on you'll sign in with {{provider}}. Your mindLAMP password will stop working.": "A partir de ahora iniciarás sesión con {{provider}}. Tu contraseña de mindLAMP dejará de funcionar.",
+"or": "o",
+"Keep my password, add an email code": "Mantener mi contraseña y añadir un código por correo",
+"Sign in with your mindLAMP password, then enter a 6-digit code we email you.": "Inicia sesión con tu contraseña de mindLAMP y luego introduce el código de 6 dígitos que te enviamos por correo.",
+"Where should we send your codes?": "¿A dónde enviamos tus códigos?",
+"Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.": "Cada vez que inicies sesión, enviaremos un código de 6 dígitos a esta dirección. Usa una bandeja de entrada a la que solo tú tengas acceso.",
+"Email address": "Correo electrónico",
+"Send code": "Enviar código",
+"Back to sign-in options": "Volver a las opciones de inicio de sesión"
 }
