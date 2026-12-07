@@ -286,6 +286,10 @@ export default function EmbeddedActivity({
             const updated = await updateFavorite(data)
             if (!!updated) {
               LAMP.ActivityEvent.create(participant?.id ?? participant, data)
+                .then((res: any) => {
+                  if (!!res?.error) throw new Error(res.error)
+                  return res
+                })
                 .then(
                   () => {
                     setCurrentActivity(null)
@@ -296,7 +300,6 @@ export default function EmbeddedActivity({
                     )
                     if (currentActivity.spec === "lamp.survey") {
                       localStorage.removeItem("activity-survey-" + currentActivity.id)
-                      localStorage.removeItem("lastAnsweredIndex")
                     }
 
                     setSaved(true)
@@ -307,7 +310,8 @@ export default function EmbeddedActivity({
                     )
                     setLoading(false)
                   },
-                  () => {
+                  (e) => {
+                    console.error("ActivityEvent.create failed:", e)
                     onComplete(null)
                     enqueueSnackbar(`${t("An error occured while saving the results.")}`, {
                       variant: "error",
@@ -319,13 +323,6 @@ export default function EmbeddedActivity({
                   console.error("Post-save handling failed: ", e)
                   setLoading(false)
                 })
-            } else {
-              setCurrentActivity(null)
-              setSecondaryActivity(null)
-              localStorage.setItem("first-time-" + (participant?.id ?? participant) + "-" + currentActivity.id, "true")
-              setSaved(true)
-              onComplete(data)
-              setLoading(false)
             }
           })()
         } else {

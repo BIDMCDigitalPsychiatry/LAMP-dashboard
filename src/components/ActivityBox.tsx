@@ -589,6 +589,7 @@ export default function ActivityBox({ type, savedActivities, tag, participant, s
     localStorage.removeItem("enabledActivities")
     localStorage.removeItem("parentStringForSurvey")
     localStorage.removeItem("moduleId")
+    localStorage.removeItem("lastAnsweredIndex")
     if (FAVORITES_ENABLED) {
       ;(async () => {
         let tag =
