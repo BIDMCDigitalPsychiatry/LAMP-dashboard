@@ -49,7 +49,7 @@ export const useLoginStyles = makeStyles((theme: Theme) =>
       "& button": { width: 200, "& span": { textTransform: "capitalize", fontSize: 16, fontWeight: "bold" } },
     },
     linkBlue: { color: "#6083E7", fontWeight: "bold", cursor: "pointer", "&:hover": { textDecoration: "underline" } },
-    loginContainer: { height: "90vh", paddingTop: "3%" },
+    loginContainer: { minHeight: "90vh", paddingTop: "3%" },
     loginInner: { maxWidth: 320 },
     // Wide variant for the server gateway: identical to loginInner on phones,
     // opens up on larger viewports so cards can flow into two columns.
