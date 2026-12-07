@@ -286,31 +286,43 @@ export default function EmbeddedActivity({
             const updated = await updateFavorite(data)
             if (!!updated) {
               LAMP.ActivityEvent.create(participant?.id ?? participant, data)
-                .catch((e) => {
-                  enqueueSnackbar(`${t("An error occured while saving the results.")}`, {
-                    variant: "error",
-                  })
+                .then((res: any) => {
+                  if (!!res?.error) throw new Error(res.error)
+                  return res
                 })
-                .then((x) => {
-                  setCurrentActivity(null)
-                  setSecondaryActivity(null)
-                  localStorage.setItem(
-                    "first-time-" + (participant?.id ?? participant) + "-" + currentActivity.id,
-                    "true"
-                  )
-                  setSaved(true)
-                  onComplete(
-                    typeof forward != "undefined" ? { ...data, forward: forward, done: done } : { ...data, done: done }
-                  )
+                .then(
+                  () => {
+                    setCurrentActivity(null)
+                    setSecondaryActivity(null)
+                    localStorage.setItem(
+                      "first-time-" + (participant?.id ?? participant) + "-" + currentActivity.id,
+                      "true"
+                    )
+                    if (currentActivity.spec === "lamp.survey") {
+                      localStorage.removeItem("activity-survey-" + currentActivity.id)
+                    }
+
+                    setSaved(true)
+                    onComplete(
+                      typeof forward != "undefined"
+                        ? { ...data, forward: forward, done: done }
+                        : { ...data, done: done }
+                    )
+                    setLoading(false)
+                  },
+                  (e) => {
+                    console.error("ActivityEvent.create failed:", e)
+                    onComplete(null)
+                    enqueueSnackbar(`${t("An error occured while saving the results.")}`, {
+                      variant: "error",
+                    })
+                    setLoading(false)
+                  }
+                )
+                .catch((e) => {
+                  console.error("Post-save handling failed: ", e)
                   setLoading(false)
                 })
-            } else {
-              setCurrentActivity(null)
-              setSecondaryActivity(null)
-              localStorage.setItem("first-time-" + (participant?.id ?? participant) + "-" + currentActivity.id, "true")
-              setSaved(true)
-              onComplete(data)
-              setLoading(false)
             }
           })()
         } else {
