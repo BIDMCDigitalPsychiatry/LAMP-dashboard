@@ -1,17 +1,14 @@
 import {
   Box,
-  Grid,
   Typography,
-  Fab,
   makeStyles,
   Icon,
   FormGroup,
-  FormControl,
   RadioGroup,
   FormControlLabel,
   Radio,
-  TextField,
   FormLabel,
+  Grid,
 } from "@material-ui/core"
 import React, { useEffect, useRef, useState } from "react"
 import LoginFrame from "./components/LoginFrame"
@@ -19,22 +16,78 @@ import LAMP from "lamp-core"
 import { useSnackbar } from "notistack"
 import { useTranslation } from "react-i18next"
 import { useAuthContext } from "./components/AuthProvider"
+import { themeColors, radius } from "./theme/tokens"
 
 const useAccountSetupStyles = makeStyles({
-  setupTypeOption: {
-    backgroundColor: "#f0f0f0",
-    padding: "0.5rem 2rem",
-    borderRadius: "3em",
+  // Account setup and 2FA code pages, styled like the login screen
+  title: { fontSize: 20, fontWeight: 600, textAlign: "center", marginBottom: 8 },
+  intro: { fontSize: 14, lineHeight: 1.5, color: "rgba(0,0,0,0.6)", textAlign: "center", marginBottom: 24 },
+  option: {
+    border: `1px solid ${themeColors.border}`,
+    borderRadius: radius.menu,
+    padding: 18,
+    display: "flex",
+    flexDirection: "column",
+    gap: 10,
   },
-  blueButton: {
-    backgroundColor: "#7599FF",
-    color: "#FFF",
-    "&:hover": {
-      backgroundColor: "#5c84f0",
-      color: "#FFF",
-    },
+  optionNote: { fontSize: 13, lineHeight: 1.5, color: themeColors.textBody },
+  // Google's sign-in button style: white, grey border, the G logo
+  providerButton: {
+    height: 44,
+    border: "1px solid #DADCE0",
+    borderRadius: 22,
+    background: themeColors.white,
+    color: "#1F1F1F",
+    fontFamily: "inherit",
+    fontSize: 15,
+    fontWeight: 500,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+    cursor: "pointer",
+    "&:hover": { background: themeColors.surfaceHover },
   },
-  // 2FA code page, styled like the login screen
+  passwordButton: {
+    height: 44,
+    border: `1px solid ${themeColors.brand}`,
+    borderRadius: 22,
+    background: themeColors.white,
+    color: themeColors.primary,
+    fontFamily: "inherit",
+    fontSize: 15,
+    fontWeight: 600,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+    cursor: "pointer",
+    "&:hover": { background: themeColors.primarySoft },
+  },
+  or: {
+    display: "flex",
+    alignItems: "center",
+    gap: 12,
+    margin: "14px 0",
+    fontSize: 13,
+    color: themeColors.textMuted,
+    "&::before, &::after": { content: '""', flex: 1, height: 1, background: themeColors.border },
+  },
+  label: { display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 },
+  textInput: {
+    display: "block",
+    width: "100%",
+    height: 52,
+    boxSizing: "border-box",
+    border: 0,
+    borderRadius: 10,
+    backgroundColor: "#f5f5f5",
+    padding: "0 14px",
+    fontFamily: "inherit",
+    fontSize: 16,
+    color: "rgba(0,0,0,0.87)",
+  },
+  error: { fontSize: 13, lineHeight: 1.5, color: "#B3261E", marginTop: 8 },
   codeInput: {
     display: "block",
     width: "100%",
@@ -81,19 +134,14 @@ const useAccountSetupStyles = makeStyles({
 
 const enum SetupSteps {
   SELECT_SETUP = "SELECT_SETUP",
-  OAUTH = "OAUTH",
   TWO_FACTOR = "TWO_FACTOR",
   TWO_FACTOR_VERIFY = "TWO_FACTOR_VERIFY",
 }
 
-export function AccountSetupWorkflow(props) {
-  const { enqueueSnackbar } = useSnackbar()
-  const { t } = useTranslation()
-  const classes = useAccountSetupStyles()
+const TOO_MANY_REQUESTS = "429.too-many-requests"
 
-  // O-Auth providers configured for server
-  const configuredProviders = LAMP.Auth._configuredProviders
-  const { accountSetupState } = useAuthContext()
+export function AccountSetupWorkflow({ onLogout = undefined }) {
+  const { enqueueSnackbar } = useSnackbar()
   const [currentStep, setCurrentStep] = useState(SetupSteps.SELECT_SETUP)
 
   // Display error messages only once
@@ -105,51 +153,121 @@ export function AccountSetupWorkflow(props) {
     errorMessageEnqueued.current = true
   }
 
-  const setupStepComponents = {
-    [SetupSteps.SELECT_SETUP]: SelectMethod,
-    [SetupSteps.OAUTH]: OAuthSetup,
-    [SetupSteps.TWO_FACTOR]: TwoFactorSetup,
-    [SetupSteps.TWO_FACTOR_VERIFY]: TwoFactorVerify,
-  }
-  const CurrentComponent = setupStepComponents[currentStep]
   return (
     <LoginFrame>
-      <CurrentComponent setCurrentStep={setCurrentStep}></CurrentComponent>
+      {currentStep === SetupSteps.SELECT_SETUP && <SelectMethod setCurrentStep={setCurrentStep} onLogout={onLogout} />}
+      {currentStep === SetupSteps.TWO_FACTOR && <TwoFactorSetup setCurrentStep={setCurrentStep} onLogout={onLogout} />}
+      {currentStep === SetupSteps.TWO_FACTOR_VERIFY && (
+        <TwoFactorVerifyForm onLogout={onLogout} onBack={() => setCurrentStep(SetupSteps.TWO_FACTOR)} />
+      )}
     </LoginFrame>
   )
 }
 
-function SelectMethod({ setCurrentStep }) {
-  const { t } = useTranslation()
+const providerName = (providerId: string) =>
+  ({ google: "Google" }[providerId] ?? providerId.charAt(0).toUpperCase() + providerId.slice(1))
 
+// Google's "G", as its sign-in branding guidelines require on the button
+function GoogleLogo() {
   return (
-    <Box>
-      <Box marginBottom={2}>
-        <Typography>
-          {t("You're almost done setting up your account. Pick one of the options below to finish account setup.")}
-        </Typography>
-      </Box>
-      <Box marginBottom={2}>
-        <PickSetupOption
-          text={t("Link to External Account")}
-          onSelect={() => {
-            setCurrentStep(SetupSteps.OAUTH)
-          }}
-        />
-      </Box>
-      <Box marginBottom={2}>
-        <PickSetupOption
-          text={t("Username and Password")}
-          onSelect={() => {
-            setCurrentStep(SetupSteps.TWO_FACTOR)
-          }}
-        />
-      </Box>
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+      <path
+        fill="#EA4335"
+        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+      />
+      <path
+        fill="#4285F4"
+        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+      />
+      <path
+        fill="#34A853"
+        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+      />
+    </svg>
+  )
+}
+
+function LogoutRow({ onLogout }) {
+  const { t } = useTranslation()
+  const classes = useAccountSetupStyles()
+  if (!onLogout) return null
+  return (
+    <Box
+      style={{
+        marginTop: 16,
+        paddingTop: 8,
+        borderTop: "1px solid #e0e0e0",
+        display: "flex",
+        justifyContent: "center",
+      }}
+    >
+      <button
+        type="button"
+        onClick={onLogout}
+        className={classes.linkButton}
+        style={{ color: "rgba(0,0,0,0.6)", padding: "0 12px" }}
+      >
+        {t("Log out")}
+      </button>
     </Box>
   )
 }
 
-function TwoFactorSetup({ setCurrentStep }) {
+function SelectMethod({ setCurrentStep, onLogout }) {
+  const { t } = useTranslation()
+  const classes = useAccountSetupStyles()
+  const providers: string[] = LAMP.Auth._configuredProviders ?? []
+
+  const linkProvider = async (providerId: string) => {
+    const result: any = await LAMP.Credential.linkAccount(providerId)
+    if (!!result?.redirectUrl) {
+      window.location.replace(result.redirectUrl)
+    }
+  }
+
+  return (
+    <Box>
+      <Typography component="h1" className={classes.title}>
+        {t("Secure your account")}
+      </Typography>
+      <Typography className={classes.intro}>
+        {t("Research staff accounts need a second check at sign-in. Choose how you'll sign in from now on.")}
+      </Typography>
+      {providers.map((providerId) => (
+        <Box key={providerId} className={classes.option} marginBottom={1.5}>
+          <button type="button" className={classes.providerButton} onClick={() => linkProvider(providerId)}>
+            {providerId === "google" && <GoogleLogo />}
+            {t("Continue with {{provider}}", { provider: providerName(providerId) })}
+          </button>
+          <Typography className={classes.optionNote}>
+            {t("From now on you'll sign in with {{provider}}. Your mindLAMP password will stop working.", {
+              provider: providerName(providerId),
+            })}
+          </Typography>
+        </Box>
+      ))}
+      {providers.length > 0 && <Box className={classes.or}>{t("or")}</Box>}
+      <Box className={classes.option}>
+        <button type="button" className={classes.passwordButton} onClick={() => setCurrentStep(SetupSteps.TWO_FACTOR)}>
+          <Icon aria-hidden="true" style={{ fontSize: 20 }}>
+            mail_outline
+          </Icon>
+          {t("Keep my password, add an email code")}
+        </button>
+        <Typography className={classes.optionNote}>
+          {t("Sign in with your mindLAMP password, then enter a 6-digit code we email you.")}
+        </Typography>
+      </Box>
+      <LogoutRow onLogout={onLogout} />
+    </Box>
+  )
+}
+
+function TwoFactorSetup({ setCurrentStep, onLogout }) {
   const { t } = useTranslation()
   const classes = useAccountSetupStyles()
   const { enqueueSnackbar } = useSnackbar()
@@ -170,7 +288,7 @@ function TwoFactorSetup({ setCurrentStep }) {
     const newFormErrors = { ...formErrors }
     let isValid = true
     // Validate email
-    if (identifierType === "email" && email.trim().length === 0) {
+    if (identifierType === "email" && !/^\S+@\S+\.\S+$/.test(email.trim())) {
       newFormErrors.email = t("Enter a valid email address.")
       isValid = false
     } else {
@@ -195,146 +313,88 @@ function TwoFactorSetup({ setCurrentStep }) {
       return
     }
 
-    // Call 2FA setup endpoint
+    // Call 2FA setup endpoint, which also sends the first code
     const configResult: any = await LAMP.Credential.configureTwoFactor({
-      email: identifierType === "email" ? email : undefined,
+      email: identifierType === "email" ? email.trim() : undefined,
       phone: identifierType === "phone" ? phone : undefined,
     })
 
     if (configResult?.message === "ok") {
       setCurrentStep(SetupSteps.TWO_FACTOR_VERIFY)
+    } else if (configResult?.error === TOO_MANY_REQUESTS) {
+      enqueueSnackbar(t("Too many codes sent. Wait 15 minutes before asking for a new one."), { variant: "error" })
     } else {
-      enqueueSnackbar(t("Could not configure two factor authentication at this time."))
+      enqueueSnackbar(t("Could not configure two factor authentication at this time."), { variant: "error" })
     }
   }
 
+  const isEmail = identifierType === "email"
+  const fieldError = isEmail ? formErrors.email : formErrors.phone
   return (
-    <Box>
-      <Box marginY={3}>
-        <FormGroup>
-          {false && ( // Temporary way of disabling phone based 2FA. It would be better to add this to server info and show/hide based on server
-            <RadioGroup name="identifier-type" value={identifierType} onChange={handleChangeIdentifierType}>
-              <FormLabel component="legend">{t("Authenticate using")}: </FormLabel>
-              <Grid container direction="row" justifyContent="space-evenly">
-                <FormControlLabel value="email" control={<Radio />} label={t("Email")} />
-                <FormControlLabel value="phone" control={<Radio />} label={t("Phone")} />
-              </Grid>
-            </RadioGroup>
-          )}
-          {identifierType === "email" && (
-            <TextField
-              id="identifier-email"
-              name="email"
-              label={t("Email")}
-              variant="outlined"
-              onChange={(event) => setEmail(event.target.value)}
-              value={email}
-              error={!!formErrors.email}
-            />
-          )}
-          {identifierType === "phone" && (
-            <TextField
-              id="identifier-phone"
-              name="phone"
-              label={t("Phone")}
-              variant="outlined"
-              onChange={(event) => setPhone(event.target.value)}
-              value={phone}
-              error={!!formErrors.phone}
-            />
-          )}
-          <FormControl />
-        </FormGroup>
-      </Box>
-      <Grid container direction="row" justifyContent="space-between">
-        <Fab
-          variant="circular"
-          type="button"
-          onClick={() => setCurrentStep(SetupSteps.SELECT_SETUP)}
-          aria-label={t("Go Back")}
-        >
-          <Icon>arrow_back</Icon>
-        </Fab>
-        <Fab
-          variant="circular"
-          type="button"
-          onClick={handleSubmit}
-          aria-label={t("Submit")}
-          className={classes.blueButton}
-        >
-          <Icon>arrow_forward</Icon>
-        </Fab>
-      </Grid>
-    </Box>
-  )
-}
-
-function OAuthSetup({ setCurrentStep }) {
-  const classes = useAccountSetupStyles()
-  const { t } = useTranslation()
-
-  const configuredProviders = LAMP.Auth._configuredProviders
-
-  const handleLinkOauth = async (socialProvider: string) => {
-    const result: any = await LAMP.Credential.linkAccount(socialProvider)
-    if (!!result.redirectUrl) {
-      window.location.replace(result.redirectUrl)
-    }
-  }
-  return (
-    <Box>
-      <Box marginY={3}>
-        <Grid container direction="row" justifyContent="space-evenly">
-          {configuredProviders.map((providerId) => (
-            <Fab
-              variant="extended"
-              type="button"
-              onClick={() => {
-                handleLinkOauth(providerId)
-              }}
-              key={`link-account-${providerId}`}
-              className={classes.blueButton}
-            >
-              {providerId}
-            </Fab>
-          ))}
-        </Grid>
-      </Box>
-      <Fab
-        variant="circular"
-        type="button"
-        onClick={() => setCurrentStep(SetupSteps.SELECT_SETUP)}
-        aria-label={t("Go Back")}
-      >
-        <Icon>arrow_back</Icon>
-      </Fab>
-    </Box>
-  )
-}
-
-function TwoFactorVerify({ setCurrentStep }) {
-  const { t } = useTranslation()
-
-  return (
-    <Box>
-      <TwoFactorVerifyForm
-        onSuccess={() => {
-          setCurrentStep
-        }}
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        handleSubmit()
+      }}
+    >
+      <Typography component="h1" className={classes.title}>
+        {t("Where should we send your codes?")}
+      </Typography>
+      <Typography className={classes.intro}>
+        {t("Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.")}
+      </Typography>
+      <FormGroup>
+        {false && ( // Temporary way of disabling phone based 2FA. It would be better to add this to server info and show/hide based on server
+          <RadioGroup name="identifier-type" value={identifierType} onChange={handleChangeIdentifierType}>
+            <FormLabel component="legend">{t("Authenticate using")}: </FormLabel>
+            <Grid container direction="row" justifyContent="space-evenly">
+              <FormControlLabel value="email" control={<Radio />} label={t("Email")} />
+              <FormControlLabel value="phone" control={<Radio />} label={t("Phone")} />
+            </Grid>
+          </RadioGroup>
+        )}
+      </FormGroup>
+      <label htmlFor="identifier" className={classes.label}>
+        {isEmail ? t("Email address") : t("Phone")}
+      </label>
+      <input
+        id="identifier"
+        name={isEmail ? "email" : "phone"}
+        type={isEmail ? "email" : "tel"}
+        autoComplete={isEmail ? "email" : "tel"}
+        value={isEmail ? email : phone}
+        onChange={(event) => (isEmail ? setEmail(event.target.value) : setPhone(event.target.value))}
+        aria-invalid={!!fieldError}
+        aria-describedby={fieldError ? "identifier-error" : undefined}
+        className={classes.textInput}
+        style={fieldError ? { border: "2px solid #C62828" } : undefined}
       />
-      <Fab
-        variant="circular"
-        type="button"
-        onClick={() => setCurrentStep(SetupSteps.TWO_FACTOR)}
-        aria-label={t("Go Back")}
-      >
-        <Icon>arrow_back</Icon>
-      </Fab>
-    </Box>
+      {!!fieldError && (
+        <Typography id="identifier-error" className={classes.error}>
+          {fieldError}
+        </Typography>
+      )}
+      <Box textAlign="center" marginTop={3}>
+        <button type="submit" className={classes.verifyButton}>
+          {t("Send code")}
+        </button>
+      </Box>
+      <Box display="flex" justifyContent="center" marginTop={1.5}>
+        <button type="button" className={classes.linkButton} onClick={() => setCurrentStep(SetupSteps.SELECT_SETUP)}>
+          {t("Back to sign-in options")}
+        </button>
+      </Box>
+      <LogoutRow onLogout={onLogout} />
+    </form>
   )
 }
 
-export function TwoFactorVerifyForm({ onSuccess = undefined, onLogout = undefined, sendCodeOnOpen = false }) {
+export function TwoFactorVerifyForm({
+  onSuccess = undefined,
+  onLogout = undefined,
+  onBack = undefined,
+  sendCodeOnOpen = false,
+}) {
   const { t } = useTranslation()
   const classes = useAccountSetupStyles()
   const { enqueueSnackbar } = useSnackbar()
@@ -344,7 +404,6 @@ export function TwoFactorVerifyForm({ onSuccess = undefined, onLogout = undefine
 
   const CODE_REGEX = /^\d{6}$/
   // The server allows 10 code sends and 10 wrong codes per 15 minutes (rateLimitTwoFactor.ts)
-  const TOO_MANY_REQUESTS = "429.too-many-requests"
 
   const validateCode = () => {
     if (!code.match(CODE_REGEX)) {
@@ -407,12 +466,10 @@ export function TwoFactorVerifyForm({ onSuccess = undefined, onLogout = undefine
         verifyCode()
       }}
     >
-      <Typography component="h1" style={{ fontSize: 20, fontWeight: 600, textAlign: "center", marginBottom: 8 }}>
+      <Typography component="h1" className={classes.title}>
         {t("Enter your verification code")}
       </Typography>
-      <Typography
-        style={{ fontSize: 14, lineHeight: 1.5, color: "rgba(0,0,0,0.6)", textAlign: "center", marginBottom: 24 }}
-      >
+      <Typography className={classes.intro}>
         {t(
           "We sent a 6-digit code to the email or phone number associated with your account. It can take a minute to arrive. If it does not arrive check your spam folder or request a new code."
         )}
@@ -435,10 +492,7 @@ export function TwoFactorVerifyForm({ onSuccess = undefined, onLogout = undefine
         style={codeErrors ? { border: "2px solid #C62828" } : undefined}
       />
       {!!codeErrors && (
-        <Typography
-          id="2fa-code-error"
-          style={{ fontSize: 13, lineHeight: 1.5, color: "#B3261E", textAlign: "center", marginTop: 8 }}
-        >
+        <Typography id="2fa-code-error" className={classes.error} style={{ textAlign: "center" }}>
           {codeErrors}
         </Typography>
       )}
@@ -463,49 +517,14 @@ export function TwoFactorVerifyForm({ onSuccess = undefined, onLogout = undefine
           {t("Resend code")}
         </button>
       </Box>
-      {onLogout && (
-        <Box
-          style={{
-            marginTop: 16,
-            paddingTop: 8,
-            borderTop: "1px solid #e0e0e0",
-            display: "flex",
-            justifyContent: "center",
-          }}
-        >
-          <button
-            type="button"
-            onClick={onLogout}
-            className={classes.linkButton}
-            style={{ color: "rgba(0,0,0,0.6)", padding: "0 12px" }}
-          >
-            {t("Log out")}
+      {onBack && (
+        <Box display="flex" justifyContent="center">
+          <button type="button" onClick={onBack} className={classes.linkButton}>
+            {t("Back")}
           </button>
         </Box>
       )}
+      <LogoutRow onLogout={onLogout} />
     </form>
-  )
-}
-
-function PickSetupOption({ onSelect, text }) {
-  const classes = useAccountSetupStyles()
-  return (
-    <Box className={classes.setupTypeOption}>
-      <Grid container direction="row" justifyContent="space-between" alignContent="center">
-        <Box alignContent="center">
-          <Typography>{text}</Typography>
-        </Box>
-        <Fab
-          variant="circular"
-          type="button"
-          onClick={onSelect}
-          className={classes.blueButton}
-          style={{ fontSize: "0.5em" }}
-          aria-label={`Select ${text}`}
-        >
-          <Icon>arrow_forward</Icon>
-        </Fab>
-      </Grid>
-    </Box>
   )
 }

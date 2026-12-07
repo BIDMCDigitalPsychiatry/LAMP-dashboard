@@ -40,7 +40,7 @@ export default function AuthenticatedRoute({
         // Session info is still loading, so the setup state isn't known yet
         <SplashScreen />
       ) : requireSetup ? (
-        <AccountSetupWorkflow />
+        <AccountSetupWorkflow onLogout={() => logoutKeepingServer(reset)} />
       ) : requireVerification ? (
         <TwoFactorVerificationPage reset={reset} />
       ) : (
