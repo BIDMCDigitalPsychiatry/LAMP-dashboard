@@ -565,22 +565,31 @@ export function CredentialEditor({
   )
 }
 
+// Validation errors come back as { status: "error", errors: [{ field, message }] }, not { error }
+function failureMessage(result) {
+  if (Array.isArray(result?.errors) && result.errors.length) return result.errors.map((e) => e.message).join(" ")
+  return result?.error
+}
+
 export async function updateDetails(id, data, mode, allRoles, type, title) {
   try {
     id = !!title ? null : id
     if (["reset-password", "reset-my-password"].includes(mode) && !!data.password) {
       if (
-        !!((await LAMP.Credential.update(id, data.credential.access_key, {
-          ...data.credential,
-          secret_key: data.password,
-        })) as any).error
+        !!failureMessage(
+          await LAMP.Credential.update(id, data.credential.access_key, {
+            ...data.credential,
+            secret_key: data.password,
+          })
+        )
       ) {
         return -4
       }
     } else if (mode === "create-new" && !!data.name && !!data.emailAddress && !!data.password) {
       let result = (await LAMP.Credential.create(id, data.emailAddress, data.password, data.name, data.username)) as any
-      if (!!result.error) {
-        return result.error
+      const failure = failureMessage(result)
+      if (!!failure) {
+        return failure
       }
       await LAMP.Type.setAttachment(id, "me", "lamp.dashboard.credential_roles", {
         ...allRoles,
@@ -592,8 +601,9 @@ export async function updateDetails(id, data, mode, allRoles, type, title) {
         ...data.credential,
         secret_key: data.password,
       })) as any
-      if (!!result.error) {
-        return result.error
+      const failure = failureMessage(result)
+      if (!!failure) {
+        return failure
       }
       let attachmentName = type === 1 ? "lamp.dashboard.credential_roles.external" : "lamp.dashboard.credential_roles"
       await LAMP.Type.setAttachment(id, "me", attachmentName, {
@@ -710,7 +720,7 @@ export const CredentialManager: React.FunctionComponent<{
   const _submitCredential = async (data) => {
     let typeEmail = ext.includes(data.emailAddress) ? 1 : 2
     let result = await updateDetails(id, data, selected.mode, allRoles, typeEmail, type)
-    if (!!permissions) {
+    if (result === 1 && !!permissions) {
       let newData = {}
       let dataPermissions = permissions
       let found = false
@@ -740,9 +750,11 @@ export const CredentialManager: React.FunctionComponent<{
       })
     }
     if (typeof result === "string") {
-      enqueueSnackbar(`${t("Credential management failed. The email address could be in use already.")}`, {
-        variant: "error",
-      })
+      // Codes like 403.access-key-already-in-use keep the generic message; validation messages are readable as is
+      const message = /^\d{3}\./.test(result)
+        ? `${t("Credential management failed. The email address could be in use already.")}`
+        : result
+      enqueueSnackbar(message, { variant: "error" })
     }
     if (result === -2) {
       enqueueSnackbar(`${t("Credential management failed. The email address could be in use already.")}`, {
