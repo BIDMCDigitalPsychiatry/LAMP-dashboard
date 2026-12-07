@@ -9,17 +9,17 @@ export async function getActivityTag(activityId: string, spec: string) {
   return res?.error ? undefined : res?.data
 }
 
-export const buildActivityRow = (activity, img) => ({
+export const buildActivityRow = (activity, tag) => ({
   id: activity.id,
   category: activity.category,
   spec: activity.spec,
-  showFeed: img?.showFeed ?? true,
-  description: img?.description ?? "",
-  photo: img?.photo ?? null,
-  streak: img?.streak ?? null,
-  questions: img?.questions ?? null,
-  visualSettings: img?.visualSettings ?? null,
-  branchingSettings: img?.branchingSettings ?? null,
+  showFeed: tag?.showFeed ?? true,
+  description: tag?.description ?? "",
+  photo: tag?.photo ?? null,
+  streak: tag?.streak ?? null,
+  questions: tag?.questions ?? null,
+  visualSettings: tag?.visualSettings ?? null,
+  branchingSettings: tag?.branchingSettings ?? null,
 })
 
 // Fetch the activity's dashboard attachment then cache it. If not found, falls back
