@@ -283,7 +283,12 @@ export default function NotificationPage({ participant, activityId, mode, tab, .
             activity={activity}
             participant={participant}
             onComplete={(data) => {
-              showStreak(participant, activity)
+              if (data === null) {
+                if (mode === null) window.location.href = "/#/"
+                else history.back()
+              } else {
+                showStreak(participant, activity)
+              }
             }}
             noBack={false}
             tab={tab}

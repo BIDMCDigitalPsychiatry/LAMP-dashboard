@@ -51,7 +51,6 @@ export default function GroupActivity({ participant, activity, noBack, tab, ...p
   const [loading, setLoading] = useState(true)
   const { t } = useTranslation()
   const [index, setIndex] = useState(-1)
-  const [data, setResponse] = useState(null)
   const [groupActivitySettings, setGroupActivitySettings] = useState({
     track_progress: false,
     sequential_ordering: false,
@@ -64,7 +63,12 @@ export default function GroupActivity({ participant, activity, noBack, tab, ...p
     if (index === 0) {
       sensorEventUpdate(tab?.toLowerCase() ?? null, participant?.id ?? participant, activity.id)
     }
-    if (!!favoriteActivities && (groupActivities || []).length > 0 && index <= (groupActivities || []).length - 1) {
+    if (
+      !!favoriteActivities &&
+      (groupActivities || []).length > 0 &&
+      index <= (groupActivities || []).length - 1 &&
+      index >= 0
+    ) {
       setLoading(true)
       let actId = groupActivities[index]
       LAMP.Activity.view(actId).then((activity) => {
@@ -115,19 +119,16 @@ export default function GroupActivity({ participant, activity, noBack, tab, ...p
     })
   }, [])
 
-  useEffect(() => {
-    if (index >= 0 && currentActivity !== null) {
-      setLoading(true)
-      iterateActivity(data?.forward, data?.done)
-    }
-  }, [data])
-
   const iterateActivity = (forward?: boolean | undefined, done?: boolean | undefined) => {
     let val =
       typeof forward == "undefined" || !!forward || (typeof done !== "undefined" && !!done) ? index + 1 : index - 1
     setCurrentActivity(null)
-    if (val >= 0) setIndex(val)
-    if (groupActivities.length === val || val == -1) {
+    if (val === -1) {
+      props.onComplete(null)
+      return
+    }
+    setIndex(val)
+    if (groupActivities.length === val) {
       LAMP.ActivityEvent.create(participant.id ?? participant, {
         timestamp: new Date().getTime(),
         duration: new Date().getTime() - startTime,
@@ -152,8 +153,13 @@ export default function GroupActivity({ participant, activity, noBack, tab, ...p
             activity={currentActivity}
             participant={participant}
             favoriteActivities={favoriteActivities}
-            onComplete={(a) => {
-              setResponse(a)
+            onComplete={(response) => {
+              setLoading(true)
+              if (response === null) {
+                iterateActivity(false)
+              } else {
+                iterateActivity(response.forward, response.done)
+              }
             }}
             forward={index < groupActivities.length}
             noBack={noBack}
