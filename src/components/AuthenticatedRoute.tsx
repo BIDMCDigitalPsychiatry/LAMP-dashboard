@@ -23,7 +23,9 @@ export default function AuthenticatedRoute({
   const { isLoggedIn, accountSetupState, requireVerification, sessionInfo } = useAuthContext()
   const [identity, setIdentity] = identityState
   const setupCompleteStates = ["OAUTH", "TWO_FACTOR", "NOT_REQUIRED"]
-  const requireSetup = !setupCompleteStates.some((s) => accountSetupState === s)
+  // Basic auth servers have no account setup.
+  const requireSetup = LAMP.Auth._authScheme === "session" && !setupCompleteStates.some((s) => accountSetupState === s)
+  const isStaff = LAMP.Auth._type === "researcher" || LAMP.Auth._type === "admin"
   return (
     <React.Fragment>
       {!isLoggedIn ? (
@@ -34,7 +36,7 @@ export default function AuthenticatedRoute({
           setAuthenticated={setAuthenticated}
           setConfirmSession={setConfirmSession}
         />
-      ) : isInMobileApp() && LAMP.Auth._type !== "participant" ? (
+      ) : isInMobileApp() && isStaff ? (
         <UseWebDashboardPage reset={reset} />
       ) : sessionInfo === undefined ? (
         // Session info is still loading, so the setup state isn't known yet
