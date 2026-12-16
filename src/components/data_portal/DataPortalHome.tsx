@@ -166,7 +166,7 @@ export default function DataPortalHome({ token, onLogout, ...props }) {
                       <br />
                       <br />
                       {`${t("Want to learn more about JSONata queries or what special data you can pull from LAMP?")}`}
-                      <a target={"_blank"} href={"https://docs.lamp.digital/data_science/jsonata"}>
+                      <a target={"_blank"} href={"https://docs.lamp.digital/dashboard/data-portal"}>
                         {`${t("Click here!")}`}
                       </a>
                     </Typography>
