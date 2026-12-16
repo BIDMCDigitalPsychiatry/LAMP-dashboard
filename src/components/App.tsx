@@ -26,6 +26,7 @@ import IdlePrompt from "./IdlePrompt"
 import ErrorScreen from "./ErrorScreen"
 import ModuleActivity from "./ModuleActivity"
 import SplashScreen from "./SplashScreen"
+import ConnectionErrorPage, { useConnectTimedOut } from "./ConnectionErrorPage"
 import { isInMobileApp } from "./helper"
 import { AuthContextProvider, useAuthContext } from "./AuthProvider"
 import AuthenticatedRoute from "./AuthenticatedRoute"
@@ -118,6 +119,7 @@ function AppRouter({ setConfirmSession, logoutRef, ...props }) {
   const serverAddressFro2FA = ["api-staging.lamp.digital", "api.lamp.digital", "lamp-api.zcodemo.com"]
   // Start on so the login page doesn't flash while the startup login runs
   const [loading, setLoading] = useState(true)
+  const startupTimedOut = useConnectTimedOut(loading)
   const [participantSelected, setParticipantSelected] = useState(false)
 
   useEffect(() => {
@@ -503,7 +505,11 @@ function AppRouter({ setConfirmSession, logoutRef, ...props }) {
   return (
     <>
       {!!loading ? (
-        <SplashScreen />
+        startupTimedOut ? (
+          <ConnectionErrorPage onBackToLogin={() => setLoading(false)} />
+        ) : (
+          <SplashScreen />
+        )
       ) : (
         <Switch>
           <Route

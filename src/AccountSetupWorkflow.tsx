@@ -18,7 +18,7 @@ import { useTranslation } from "react-i18next"
 import { useAuthContext } from "./components/AuthProvider"
 import { themeColors, radius } from "./theme/tokens"
 
-const useAccountSetupStyles = makeStyles({
+export const useAccountSetupStyles = makeStyles({
   // Account setup and 2FA code pages, styled like the login screen
   title: { fontSize: 20, fontWeight: 600, textAlign: "center", marginBottom: 8 },
   intro: { fontSize: 14, lineHeight: 1.5, color: "rgba(0,0,0,0.6)", textAlign: "center", marginBottom: 24 },

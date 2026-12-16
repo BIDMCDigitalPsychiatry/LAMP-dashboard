@@ -9,6 +9,7 @@ import { Box, Typography } from "@material-ui/core"
 import LAMP from "lamp-core"
 import { isInMobileApp } from "./helper"
 import { connectButtonStyle } from "./ServerGateway"
+import ConnectionErrorPage, { useConnectTimedOut } from "./ConnectionErrorPage"
 
 export default function AuthenticatedRoute({
   children,
@@ -20,12 +21,15 @@ export default function AuthenticatedRoute({
   reset,
   ...props
 }) {
-  const { isLoggedIn, accountSetupState, requireVerification, sessionInfo } = useAuthContext()
+  const { isLoggedIn, setIsLoggedIn, accountSetupState, requireVerification, sessionInfo } = useAuthContext()
   const [identity, setIdentity] = identityState
   const setupCompleteStates = ["OAUTH", "TWO_FACTOR", "NOT_REQUIRED"]
   // Basic auth servers have no account setup.
   const requireSetup = LAMP.Auth._authScheme === "session" && !setupCompleteStates.some((s) => accountSetupState === s)
   const isStaff = LAMP.Auth._type === "researcher" || LAMP.Auth._type === "admin"
+  const sessionInfoTimedOut = useConnectTimedOut(isLoggedIn && sessionInfo === undefined)
+  // AuthProvider sets null when the session-info request fails.
+  const sessionInfoFailed = LAMP.Auth._authScheme === "session" && sessionInfo === null
   return (
     <React.Fragment>
       {!isLoggedIn ? (
@@ -38,6 +42,8 @@ export default function AuthenticatedRoute({
         />
       ) : isInMobileApp() && isStaff ? (
         <UseWebDashboardPage reset={reset} />
+      ) : sessionInfoFailed || sessionInfoTimedOut ? (
+        <ConnectionErrorPage onBackToLogin={() => setIsLoggedIn(false)} />
       ) : sessionInfo === undefined ? (
         // Session info is still loading, so the setup state isn't known yet
         <SplashScreen />
