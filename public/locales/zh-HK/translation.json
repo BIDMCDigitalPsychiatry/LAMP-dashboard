@@ -797,5 +797,11 @@
 "Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.": "每次登入時，我們都會向此地址發送 6 位數字驗證碼。請使用只有您能存取的郵箱。",
 "Email address": "電郵地址",
 "Send code": "發送驗證碼",
-"Back to sign-in options": "返回登入選項"
+"Back to sign-in options": "返回登入選項",
+"Couldn't connect": "無法連線",
+"mindLAMP is taking a while to connect. Check your internet connection, then try again.": "mindLAMP 連線需時較長。請檢查您的網絡連線，然後再試一次。",
+"Try again": "再試一次",
+"Back to login": "返回登入",
+"Still not working? Close and reopen the app, or contact your study team.": "仍然未能使用？請關閉並重新開啟應用程式，或聯絡您的研究團隊。",
+"Still not working? Check that you chose the right server, or contact your study team.": "仍然未能使用？請確認您選擇了正確的伺服器，或聯絡您的研究團隊。"
 }

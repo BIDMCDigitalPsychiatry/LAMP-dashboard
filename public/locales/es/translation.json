@@ -1230,5 +1230,11 @@
 "Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.": "Cada vez que inicies sesión, enviaremos un código de 6 dígitos a esta dirección. Usa una bandeja de entrada a la que solo tú tengas acceso.",
 "Email address": "Correo electrónico",
 "Send code": "Enviar código",
-"Back to sign-in options": "Volver a las opciones de inicio de sesión"
+"Back to sign-in options": "Volver a las opciones de inicio de sesión",
+"Couldn't connect": "No se pudo conectar",
+"mindLAMP is taking a while to connect. Check your internet connection, then try again.": "mindLAMP está tardando en conectarse. Revisa tu conexión a internet y vuelve a intentarlo.",
+"Try again": "Volver a intentarlo",
+"Back to login": "Volver al inicio de sesión",
+"Still not working? Close and reopen the app, or contact your study team.": "¿Sigue sin funcionar? Cierra la app y vuelve a abrirla, o contacta con tu equipo del estudio.",
+"Still not working? Check that you chose the right server, or contact your study team.": "¿Sigue sin funcionar? Comprueba que elegiste el servidor correcto o contacta con tu equipo del estudio."
 }

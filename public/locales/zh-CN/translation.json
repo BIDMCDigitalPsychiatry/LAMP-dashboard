@@ -800,5 +800,11 @@
 "Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.": "每次登录时，我们都会向此地址发送一个 6 位验证码。请使用只有您能访问的邮箱。",
 "Email address": "电子邮件地址",
 "Send code": "发送验证码",
-"Back to sign-in options": "返回登录选项"
+"Back to sign-in options": "返回登录选项",
+"Couldn't connect": "无法连接",
+"mindLAMP is taking a while to connect. Check your internet connection, then try again.": "mindLAMP 连接时间较长。请检查您的网络连接，然后重试。",
+"Try again": "重试",
+"Back to login": "返回登录",
+"Still not working? Close and reopen the app, or contact your study team.": "仍然无法使用？请关闭并重新打开应用，或联系您的研究团队。",
+"Still not working? Check that you chose the right server, or contact your study team.": "仍然无法使用？请确认您选择了正确的服务器，或联系您的研究团队。"
 }

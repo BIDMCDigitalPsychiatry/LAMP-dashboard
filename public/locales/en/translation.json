@@ -767,5 +767,11 @@
 	"Email address": "Email address",
 	"Send code": "Send code",
 	"Back to sign-in options": "Back to sign-in options",
-	"Back": "Back"
+	"Back": "Back",
+	"Couldn't connect": "Couldn't connect",
+	"mindLAMP is taking a while to connect. Check your internet connection, then try again.": "mindLAMP is taking a while to connect. Check your internet connection, then try again.",
+	"Try again": "Try again",
+	"Back to login": "Back to login",
+	"Still not working? Close and reopen the app, or contact your study team.": "Still not working? Close and reopen the app, or contact your study team.",
+	"Still not working? Check that you chose the right server, or contact your study team.": "Still not working? Check that you chose the right server, or contact your study team."
 }

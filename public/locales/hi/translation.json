@@ -1307,5 +1307,11 @@
 "Each time you sign in, we'll email a 6-digit code to this address. Use an inbox only you can open.": "हर बार साइन इन करने पर हम इस पते पर 6 अंकों का कोड ईमेल करेंगे। ऐसा इनबॉक्स इस्तेमाल करें जिसे सिर्फ़ आप खोल सकें।",
 "Email address": "ईमेल पता",
 "Send code": "कोड भेजें",
-"Back to sign-in options": "साइन-इन विकल्पों पर वापस जाएँ"
+"Back to sign-in options": "साइन-इन विकल्पों पर वापस जाएँ",
+"Couldn't connect": "कनेक्ट नहीं हो सका",
+"mindLAMP is taking a while to connect. Check your internet connection, then try again.": "mindLAMP को कनेक्ट होने में समय लग रहा है। अपना इंटरनेट कनेक्शन जाँचें, फिर दोबारा कोशिश करें।",
+"Try again": "फिर से कोशिश करें",
+"Back to login": "लॉगिन पर वापस जाएँ",
+"Still not working? Close and reopen the app, or contact your study team.": "अब भी काम नहीं कर रहा? ऐप बंद करके फिर से खोलें, या अपनी स्टडी टीम से संपर्क करें।",
+"Still not working? Check that you chose the right server, or contact your study team.": "अब भी काम नहीं कर रहा? जाँचें कि आपने सही सर्वर चुना है, या अपनी स्टडी टीम से संपर्क करें।"
 }
