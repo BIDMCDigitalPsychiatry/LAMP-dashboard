@@ -155,10 +155,10 @@ export default function GroupActivity({ participant, activity, noBack, tab, ...p
             favoriteActivities={favoriteActivities}
             onComplete={(response) => {
               setLoading(true)
-              if (response === null || response.clickBack) {
+              if (response === null) {
                 iterateActivity(false)
               } else {
-                iterateActivity(response.forward, response.done)
+                iterateActivity(response.forward ?? !response.clickBack, response.done)
               }
             }}
             forward={index < groupActivities.length}
