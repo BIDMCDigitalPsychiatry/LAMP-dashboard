@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react"
-import ActivityAccordian from "./ActivityAccordian"
 import LAMP from "lamp-core"
 import { addActivityEventForModule, getActivityEvents, sortModulesByCompletion } from "./ActivityBox"
 import { useTranslation } from "react-i18next"

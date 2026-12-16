@@ -14,11 +14,9 @@ import {
 } from "@material-ui/core"
 import { KeyboardDatePicker, MuiPickersUtilsProvider } from "@material-ui/pickers"
 import LAMP from "lamp-core"
-import { useSnackbar } from "notistack"
 import React, { useCallback } from "react"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { useAuthContext } from "../AuthProvider"
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({

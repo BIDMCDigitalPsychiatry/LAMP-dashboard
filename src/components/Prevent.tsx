@@ -27,7 +27,6 @@ import LAMP, {
   Participant as ParticipantObj,
   Activity as ActivityObj,
   ActivityEvent as ActivityEventObj,
-  SensorEvent as SensorEventObj,
 } from "lamp-core"
 import ActivityBox from "./ActivityBox"
 import { useTranslation } from "react-i18next"

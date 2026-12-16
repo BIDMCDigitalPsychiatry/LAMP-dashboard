@@ -1,17 +1,5 @@
 import React, { useState, useEffect } from "react"
-import {
-  Box,
-  Icon,
-  Grid,
-  makeStyles,
-  Theme,
-  createStyles,
-  Backdrop,
-  CircularProgress,
-  Fab,
-  FormControlLabel,
-  Checkbox,
-} from "@material-ui/core"
+import { Box, Icon, Grid, makeStyles, Theme, createStyles, Backdrop, CircularProgress } from "@material-ui/core"
 import Header from "./Header"
 import { useTranslation } from "react-i18next"
 import DeleteStudy from "./DeleteStudy"

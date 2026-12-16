@@ -6,13 +6,11 @@ import {
   MenuItem,
   Typography,
   Dialog,
-  InputBase,
   DialogProps,
   Backdrop,
   CircularProgress,
   makeStyles,
   createStyles,
-  withStyles,
 } from "@material-ui/core"
 
 import { useSnackbar } from "notistack"

@@ -15,20 +15,12 @@ import {
   Box,
   Tooltip,
   IconButton,
-  TextField,
 } from "@material-ui/core"
-import {
-  tagged_entities,
-  ajaxRequest,
-  formatGraphName,
-  tags_object,
-  generate_participant_tag_info,
-} from "./DataPortalShared"
+import { tagged_entities, ajaxRequest, formatGraphName, generate_participant_tag_info } from "./DataPortalShared"
 import { useTranslation } from "react-i18next"
 
 import { useDrop } from "react-dnd"
 import SelectionWindow from "./SelectionWindow"
-import LAMP from "lamp-core"
 import { buildLampServerRequestUrl } from "../../utilities"
 import { useAuthContext } from "../AuthProvider"
 
