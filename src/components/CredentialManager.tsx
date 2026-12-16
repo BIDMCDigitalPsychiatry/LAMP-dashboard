@@ -94,7 +94,7 @@ export function CredentialEditor({
     usernameError: "",
   })
   const EMAIL_REGEX = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-\d]+\.)+[a-zA-Z]{2,}))$/
-  const PASSWORD_REGEX = /^(?=.*\d)(?=.*[!@#$%^-_&*?])(?=.*[a-z])(?=.*[A-Z]).{8,}$/
+  const PASSWORD_REGEX = /^(?=.*\d)(?=.*[!@#$%^_&*?-])(?=.*[a-z])(?=.*[A-Z]).{8,}$/
   const USERNAME_REGEX = /^[\w\-]{2,}$/ // TODO: Write a real username regex
   const { t } = useTranslation()
   const { refreshSessionInfo } = useAuthContext()
