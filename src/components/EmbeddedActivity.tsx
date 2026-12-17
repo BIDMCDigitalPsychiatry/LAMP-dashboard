@@ -142,7 +142,7 @@ export default function EmbeddedActivity({
   const normalizeResponse = (x: unknown, type: string) => {
     const norm = String(x ?? "")
       .trim()
-      .replace(/\s+/g, " ") // Remove internal whitespace
+      .replace(/\s+/g, " ") // Collapse internal whitespace
       .toLowerCase()
     return type === "time" ? normalizeTime(norm) : norm
   }
@@ -159,17 +159,17 @@ export default function EmbeddedActivity({
       if (e.data !== null) {
         try {
           const data = JSON.parse(e.data)
-          currentActivity.settings.map((setting, index) => {
-            if (!!setting.warnings && !!data["temporal_slices"][index]) {
-              setting.warnings.map((warning) => {
-                const responseValue = normalizeResponse(data["temporal_slices"][index].value, setting.type)
-
-                if (normalizeResponse(warning.answer) === responseValue) {
+          if (currentActivity?.spec === "lamp.survey" && Array.isArray(currentActivity?.settings))
+            currentActivity.settings.forEach((setting, index) => {
+              const slice = data?.temporal_slices?.[index]
+              if (!settings.warnings && !slice) return
+              const responseValue = normalizeResponse(slice.value, setting.type)
+              setting.warnings.forEach((warning) => {
+                if (normalizeResponse(warning.answer, setting.type) === responseValue) {
                   warnings.push(warning)
                 }
               })
-            }
-          })
+            })
           if (!!data?.clickBack) {
             const isSurvey = currentActivity?.spec === "lamp.survey"
             const branchingSettings = currentActivity?.branchingSettings
