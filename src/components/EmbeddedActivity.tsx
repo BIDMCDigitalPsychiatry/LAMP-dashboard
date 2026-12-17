@@ -164,7 +164,7 @@ export default function EmbeddedActivity({
               setting.warnings.map((warning) => {
                 const responseValue = normalizeResponse(data["temporal_slices"][index].value, setting.type)
 
-                if (warning.answer === responseValue) {
+                if (normalizeResponse(warning.answer) === responseValue) {
                   warnings.push(warning)
                 }
               })
