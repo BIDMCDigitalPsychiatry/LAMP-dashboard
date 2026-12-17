@@ -138,8 +138,18 @@ export default function EmbeddedActivity({
     }
   }, [currentActivity])
 
+  const normalizeTime = (x: string) => x.replace(/^0+(?=\d)/, "").replace(/\s+(?=[ap]m$)/, "")
+  const normalizeResponse = (x: unknown, type: string) => {
+    const norm = String(x ?? "")
+      .trim()
+      .replace(/\s+/g, " ") // Remove internal whitespace
+      .toLowerCase()
+    return type === "time" ? normalizeTime(norm) : norm
+  }
+
   const handleSubmit = (e) => {
     if (currentActivity?.spec === "lamp.survey" && e?.data && e?.data?.type === "OPEN_ACTIVITY") {
+      // Handles opening another activity in the middle of a Survey
       localStorage.setItem("lastUrl", window.location.href)
       setResponseActivity(e?.data?.activityId)
     } else {
@@ -149,6 +159,17 @@ export default function EmbeddedActivity({
       if (e.data !== null) {
         try {
           const data = JSON.parse(e.data)
+          currentActivity.settings.map((setting, index) => {
+            if (!!setting.warnings && !!data["temporal_slices"][index]) {
+              setting.warnings.map((warning) => {
+                const responseValue = normalizeResponse(data["temporal_slices"][index].value, setting.type)
+
+                if (warning.answer === responseValue) {
+                  warnings.push(warning)
+                }
+              })
+            }
+          })
           if (!!data?.clickBack) {
             const isSurvey = currentActivity?.spec === "lamp.survey"
             const branchingSettings = currentActivity?.branchingSettings
@@ -163,15 +184,6 @@ export default function EmbeddedActivity({
                 skipSaveActivity = true
               }
             }
-            currentActivity.settings.map((setting, index) => {
-              if (!!setting.warnings && !!data["temporal_slices"][index]) {
-                setting.warnings.map((warning) => {
-                  if (warning.answer === data["temporal_slices"][index].value) {
-                    warnings.push(warning)
-                  }
-                })
-              }
-            })
           }
         } catch {}
       }
