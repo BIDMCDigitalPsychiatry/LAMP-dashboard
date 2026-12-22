@@ -608,34 +608,36 @@ export const SchemaList = () => {
           title: i18n.t("Activity Settings"),
           type: "object",
           properties: {
-            maxDuration: {
+            maxDurationInSec: {
               title: i18n.t("Maximum duration"),
-              description: i18n.t("Maximum recording duration in seconds."),
+              description: i18n.t(
+                "Maximum recording duration in seconds. The maximum value that can be entered is 240s."
+              ),
               type: "number",
-              default: 60,
+              default: 240,
               minimum: 0,
-              maximum: 300,
+              maximum: 240,
               "ui:grid": {
                 xs: 6,
               },
             },
             resolution: {
               title: i18n.t("Resolution"),
-              type: "string",
-              enum: ["720p", "1080p"],
+              type: "number",
+              enum: [720, 1080],
               enumNames: [i18n.t("720p"), i18n.t("1080p")],
-              default: "720p",
+              default: 720,
               "ui:grid": {
                 xs: 6,
               },
             },
-            maxBitrate: {
+            maxBitrateMbps: {
               title: i18n.t("Bitrate"),
               description: i18n.t("Maximum bitrate for the recording."),
-              type: "string",
-              enum: ["2Mbps", "3Mbps", "4Mbps"],
+              type: "number",
+              enum: [2, 3, 4],
               enumNames: [i18n.t("2Mbps"), i18n.t("3Mbps"), i18n.t("4Mbps")],
-              default: "2Mbps",
+              default: 2,
               "ui:grid": {
                 xs: 6,
               },

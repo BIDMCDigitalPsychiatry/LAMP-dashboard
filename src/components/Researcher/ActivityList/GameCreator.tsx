@@ -137,10 +137,10 @@ export default function GameCreator({
       data.studyID === null ||
       data.studyID === "" ||
       duplicates.length > 0 ||
-      typeof data.settings?.maxDuration == null ||
+      typeof data.settings?.maxDurationInSec == null ||
       typeof data.settings?.frameRate == null ||
-      data.settings?.maxDuration < 1 ||
-      data.settings?.maxDuration > 300 ||
+      data.settings?.maxDurationInSec < 1 ||
+      data.settings?.maxDurationInSec > 240 ||
       data.settings?.frameRate < 24 ||
       data.settings?.frameRate > 30 ||
       typeof data.name === "undefined" ||
