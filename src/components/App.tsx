@@ -27,7 +27,7 @@ import ErrorScreen from "./ErrorScreen"
 import ModuleActivity from "./ModuleActivity"
 import SplashScreen from "./SplashScreen"
 import ConnectionErrorPage, { useConnectTimedOut } from "./ConnectionErrorPage"
-import { isInMobileApp } from "./helper"
+import { isInMobileApp, signInIfServerUpgraded } from "./helper"
 import { AuthContextProvider, useAuthContext } from "./AuthProvider"
 import AuthenticatedRoute from "./AuthenticatedRoute"
 
@@ -51,7 +51,7 @@ function AppRouter({ setConfirmSession, logoutRef, ...props }) {
   const [isAuthenticated, setAuthenticated] = useState<boolean>(false)
   const search = useLocation().search
   const location: any = useLocation()
-  const { setIsLoggedIn, isLoggedIn } = useAuthContext()
+  const { setIsLoggedIn, isLoggedIn, refreshSessionInfo } = useAuthContext()
   useEffect(() => {
     const isLoginPage = location.pathname === "/"
     localStorage.setItem("isLoginPage", JSON.stringify(isLoginPage))
@@ -189,10 +189,12 @@ function AppRouter({ setConfirmSession, logoutRef, ...props }) {
     } else {
       setLoading(false)
     }
-    document.addEventListener("visibilitychange", function logData() {
+    document.addEventListener("visibilitychange", async function logData() {
       if (document.visibilityState === "hidden") {
         sensorEventUpdate(null, (LAMP.Auth._me as any)?.id, null)
       } else {
+        // Staff may now have to set up their account, so load that again too.
+        if (await signInIfServerUpgraded()) await refreshSessionInfo().catch(() => null)
         let hrefloc = window.location.href.split("/")[window.location.href.split("/").length - 1]
         hrefloc.split("?").length > 1
           ? sensorEventUpdate(state.activeTab, (LAMP.Auth._me as any)?.id, hrefloc.split("?")[0])

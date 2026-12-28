@@ -25,6 +25,40 @@ export function isInMobileApp() {
   return !!(window?.webkit?.messageHandlers?.login || window?.login)
 }
 
+let signingIn = null
+
+// If the server changed from Basic auth to sessions while this page was open, it refuses
+// the page's old login. Sign in again with that login. Returns true if it did.
+export function signInIfServerUpgraded() {
+  // Calls at the same time share one sign-in.
+  signingIn = signingIn ?? trySignIn().finally(() => (signingIn = null))
+  return signingIn
+}
+
+async function trySignIn() {
+  const { _auth, _me, _type, _authScheme } = LAMP.Auth
+  const { id, password, serverAddress } = _auth
+  if (_authScheme !== "basic" || !id || !password) return false
+
+  try {
+    const serverInfo = await (await fetch(`${LAMP.API.configuration.base}/server-info`)).json()
+    // The user may have logged out during the request.
+    if (serverInfo?.authScheme !== "session" || LAMP.Auth._auth.id !== id) return false
+    try {
+      await LAMP.Auth.set_identity({ id, password, serverAddress }, isInMobileApp())
+      return true
+    } catch (err) {
+      // set_identity clears the login when it fails. Put it back to try again next time.
+      await LAMP.Auth._login_basic(id, password, serverAddress)
+      Object.assign(LAMP.Auth, { _me, _type, _authScheme })
+      sessionStorage.setItem("LAMP._auth", JSON.stringify(LAMP.Auth._auth))
+      return false
+    }
+  } catch (err) {
+    return false
+  }
+}
+
 export function clearLocalStorageItems() {
   const cached = localStorage.getItem("cachedOptions")
   const loginAttempts = localStorage.getItem(LOGIN_ATTEMPTS_KEY) || "0"
