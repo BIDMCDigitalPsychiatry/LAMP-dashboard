@@ -27,6 +27,7 @@ import VisualPopup from "./VisualPopup"
 import ModuleActivity from "./ModuleActivity"
 import ResponsiveDialog from "./ResponsiveDialog"
 import { FAVORITES_ENABLED } from "../featureFlags"
+import { signInIfServerUpgraded } from "./helper"
 const useStyles = makeStyles((theme) => ({
   root: {
     width: "100%",
@@ -151,6 +152,8 @@ export default function NotificationPage({ participant, activityId, mode, tab, .
     setResponse(false)
     ;(async () => {
       if (!!favoriteActivities && !!id && !!LAMP.Auth) {
+        // A notification can open this page before App has signed in again.
+        await signInIfServerUpgraded()
         LAMP.Activity.view(id)
           .then((data: any) => {
             if (!!data) {

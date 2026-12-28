@@ -15,8 +15,6 @@ import {
   Backdrop,
   CircularProgress,
   makeStyles,
-  FormControlLabel,
-  Checkbox,
 } from "@material-ui/core"
 
 import { useSnackbar } from "notistack"
